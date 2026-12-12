@@ -4,6 +4,108 @@
   <!-- ===== Information for the browser (not visible on the page) ===== -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katia | Lawyer, entrepreneur, product manager</title>
+  <meta name="description" content="Katia is a lawyer, entrepreneur and product manager with a bilingual, multicultural mindset.">
+
+  <!-- Fonts from Google Fonts: Corben, Figtree and DM Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Corben:wght@400;700&family=DM+Mono:wght@400;500&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Our own styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ===== HEADER: the bar at the top ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="wordmark">KATIA<span>.</span></a>
+
+      <!-- The ☰ button that opens the menu on phones -->
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="real-life.html">Real life</a></li>
+        <!-- Upload your resume to GitHub with the name resume.pdf -->
+        <li><a href="resume.pdf" class="nav-resume" target="_blank">Resume</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== HERO: the first thing people see ===== -->
+    <section class="hero" id="top">
+
+      <!-- Decorative color shapes (we'll replace these with drawings one day) -->
+      <div class="shapes" aria-hidden="true">
+        <div class="shape shape-disc"></div>
+        <div class="shape shape-pill"></div>
+        <div class="shape shape-block"></div>
+        <div class="shape shape-dot"></div>
+      </div>
+
+      <div class="container">
+        <div class="hero-content">
+          <p class="eyebrow">Lawyer · Entrepreneur · Product manager</p>
+          <h1>Product, with <em>people</em> first.</h1>
+          <p class="hero-lead">Bilingual, multicultural, and trained to see every problem from more than one side.</p>
+          <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary">See my work</a>
+            <a href="#contact" class="btn btn-secondary">Say hello</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Papel picado edge between the dark hero and the light About section -->
+    <div class="scallop" aria-hidden="true"></div>
+
+    <!-- ===== ABOUT: coming next ===== -->
+    <section id="about" style="padding: 120px 0;">
+      <div class="container">
+        <p class="eyebrow" style="color: var(--nopal);">About me</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== A tiny script: opens and closes the menu on phones ===== -->
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.nav');
+
+    toggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    // Close the menu after choosing a link
+    nav.addEventListener('click', (event) => {
+      if (event.target.tagName === 'A') {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', false);
+      }
+    });
+  </script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ===== Information for the browser (not visible on the page) ===== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Katia | Lawyer, founder, product builder</title>
   <meta name="description" content="Katia builds useful, honest products for the people who usually get left out.">
 
