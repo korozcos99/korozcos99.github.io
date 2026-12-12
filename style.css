@@ -1,0 +1,376 @@
+/* =========================================================
+   KATIA'S PORTFOLIO — STYLES
+   This file controls how the site LOOKS.
+   index.html holds the content; this file holds the style.
+   ========================================================= */
+
+
+/* ---------- 1. BRAND COLORS AND FONTS ----------
+   These are "variables": we name each color once here,
+   then use the name everywhere else, like var(--cacao).
+   To change a color on the whole site, change it only here. */
+:root {
+  /* Dark sections (Hero, Projects, Contact) */
+  --cacao: #261A15;
+  --cacao-card: #33241D;
+  --cacao-line: #4A3A31;
+  --crema: #F3E6D3;
+  --crema-soft: #CDBBA7;
+  --pitaya-bright: #E8558F;
+  --ladrillo-bright: #E0704E;
+  --nopal-bright: #9CC27E;
+
+  /* Light sections (About, Experience, Skills) */
+  --masa: #F6EEDF;
+  --masa-deep: #EEDFC6;
+  --papel: #FBF7EF;
+  --barro: #2E1B12;
+  --barro-soft: #6E5547;
+  --ladrillo: #B4462B;
+  --ladrillo-dark: #8E3420;
+  --nopal: #3D6B35;
+  --pitaya: #D63A7A;
+
+  /* Shared */
+  --cempasuchil: #E9A23B;
+
+  /* Fonts */
+  --font-display: "Corben", Georgia, serif;
+  --font-body: "Figtree", system-ui, sans-serif;
+  --font-label: "DM Mono", ui-monospace, monospace;
+
+  /* Sizes and shapes */
+  --max-width: 1120px;
+  --radius-sm: 6px;
+  --radius-pill: 999px;
+}
+
+
+/* ---------- 2. BASICS ----------
+   Resets the browser's default spacing and sets the default text. */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth; /* menu links glide instead of jumping */
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.65;
+  background: var(--masa);
+  color: var(--barro);
+}
+
+a {
+  color: inherit;
+}
+
+/* A centered column so content never gets too wide */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+
+/* ---------- 3. SHARED PIECES ---------- */
+
+/* Small uppercase label above titles, like "LAWYER · FOUNDER" */
+.eyebrow {
+  font-family: var(--font-label);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 14px 26px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid transparent;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+/* The "stamp" effect: on hover the button moves up-left
+   and a solid shadow appears, like a rubber stamp. */
+.btn:hover {
+  transform: translate(-2px, -2px);
+}
+
+
+/* ---------- 4. HEADER (top bar) ---------- */
+.site-header {
+  background: var(--cacao);
+  color: var(--crema);
+  position: sticky; /* stays at the top while you scroll */
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--cacao-line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+
+/* The KATIA name, our "logo" */
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 24px;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+
+.wordmark span {
+  color: var(--pitaya-bright); /* the pink dot */
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  list-style: none;
+}
+
+.nav a {
+  font-size: 15px;
+  text-decoration: none;
+  color: var(--crema-soft);
+  transition: color 0.15s ease;
+}
+
+.nav a:hover {
+  color: var(--crema);
+}
+
+/* The Resume button in the menu */
+.nav .nav-resume {
+  font-family: var(--font-label);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--crema);
+  border: 1.5px solid var(--crema);
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+}
+
+.nav .nav-resume:hover {
+  background: var(--crema);
+  color: var(--cacao);
+}
+
+/* The ☰ button: hidden on computers, shown on phones (see section 7) */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--crema);
+  margin: 5px 0;
+}
+
+
+/* ---------- 5. HERO (the first big section) ---------- */
+.hero {
+  background: var(--cacao);
+  color: var(--crema);
+  position: relative;
+  overflow: hidden; /* hides the parts of shapes that go off the edge */
+  padding: 120px 0 160px;
+}
+
+.hero-content {
+  position: relative; /* keeps the text above the shapes */
+  z-index: 1;
+  max-width: 640px;
+}
+
+.hero .eyebrow {
+  color: var(--pitaya-bright);
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 80px;
+  line-height: 1.05;
+  margin-bottom: 28px;
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: var(--pitaya-bright);
+}
+
+.hero-lead {
+  font-size: 21px;
+  line-height: 1.55;
+  color: var(--crema-soft);
+  max-width: 520px;
+  margin-bottom: 40px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.btn-primary {
+  background: var(--ladrillo-bright);
+  color: var(--cacao);
+}
+
+.btn-primary:hover {
+  box-shadow: 4px 4px 0 var(--crema);
+}
+
+.btn-secondary {
+  border-color: var(--crema);
+  color: var(--crema);
+}
+
+.btn-secondary:hover {
+  box-shadow: 4px 4px 0 var(--pitaya-bright);
+}
+
+/* Decorative color shapes (instead of drawings, for now) */
+.shapes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none; /* you can't click them by accident */
+}
+
+.shape {
+  position: absolute;
+}
+
+.shape-disc {          /* big pink circle, top right */
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: var(--pitaya-bright);
+  top: -120px;
+  right: -110px;
+}
+
+.shape-pill {          /* tall green pill */
+  width: 120px;
+  height: 300px;
+  border-radius: var(--radius-pill);
+  background: var(--nopal-bright);
+  top: 260px;
+  right: 300px;
+}
+
+.shape-block {         /* brick block, bottom right */
+  width: 220px;
+  height: 200px;
+  border-radius: var(--radius-sm);
+  background: var(--ladrillo-bright);
+  bottom: -40px;
+  right: 40px;
+}
+
+.shape-dot {           /* small marigold spark */
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--cempasuchil);
+  top: 330px;
+  right: 230px;
+}
+
+
+/* ---------- 6. PAPEL PICADO EDGE ----------
+   A row of little half-circles where a dark section meets a light one.
+   It's made with a repeating circle pattern: no image needed. */
+.scallop {
+  height: 16px;
+  background-color: var(--masa);
+  background-image: radial-gradient(circle at 8px 0, var(--cacao) 8px, transparent 8.5px);
+  background-size: 16px 16px;
+  background-repeat: repeat-x;
+}
+
+
+/* ---------- 7. PHONES AND SMALL SCREENS ----------
+   Everything inside this block only applies when the screen
+   is 860px wide or less. */
+@media (max-width: 860px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  /* The menu becomes a panel that drops down */
+  .nav {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 24px;
+    background: var(--cacao);
+    border-bottom: 1px solid var(--cacao-line);
+  }
+
+  .nav.open {
+    display: flex;
+  }
+
+  /* Extra space at the top and bottom so the shapes
+     never sit on top of the text or buttons */
+  .hero {
+    padding: 120px 0 230px;
+  }
+
+  .hero h1 {
+    font-size: 48px;
+  }
+
+  .hero-lead {
+    font-size: 18px;
+  }
+
+  /* Smaller shapes: one peeking from the top corner,
+     the rest in the empty band under the buttons */
+  .shape-disc  { width: 190px; height: 190px; top: -100px; right: -70px; }
+  .shape-pill  { width: 64px;  height: 150px; top: auto; bottom: -40px; left: 40px; right: auto; }
+  .shape-dot   { width: 36px;  height: 36px;  top: auto; bottom: 110px; left: 130px; right: auto; }
+  .shape-block { width: 130px; height: 110px; bottom: -30px; right: 24px; }
+}
+
+
+/* ---------- 8. RESPECT "REDUCE MOTION" ----------
+   Some people turn off animations in their computer settings. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
