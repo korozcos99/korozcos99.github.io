@@ -1,0 +1,9 @@
+# Files Git should never save or send to GitHub
+
+# Firebase's local cache and error logs (made on this Mac, not part of the site)
+.firebase/
+firebase-debug.log
+*-debug.log
+
+# Mac Finder's hidden folder files
+.DS_Store

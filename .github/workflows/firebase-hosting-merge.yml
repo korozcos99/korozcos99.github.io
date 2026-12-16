@@ -1,0 +1,24 @@
+# Publishes the site to Firebase Hosting every time something is pushed to main.
+# (This is the same file the Firebase CLI creates when you answer "Yes" to
+# "Set up automatic deployment to your site's live channel"; written by hand
+# because that question was answered "No" during setup.)
+# https://github.com/firebase/firebase-tools
+
+name: Deploy to Firebase Hosting on merge
+on:
+  push:
+    branches:
+      - main
+jobs:
+  build_and_deploy:
+    runs-on: ubuntu-latest
+    steps:
+      # 1. Download the repo's files onto GitHub's computer
+      - uses: actions/checkout@v4
+      # 2. Upload them to Firebase, using the secret deploy key saved in the repo
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_KATIA_18298 }}
+          channelId: live
+          projectId: katia-18298
