@@ -392,52 +392,16 @@ a {
   max-width: 400px;
 }
 
-.about-photo img,
-.photo-placeholder {
+.about-photo img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 5; /* a portrait shape: 4 wide, 5 tall */
-  object-fit: cover;
+  height: auto;
+  aspect-ratio: 4 / 5;        /* a portrait shape: 4 wide, 5 tall */
+  object-fit: cover;          /* fill the frame without stretching */
+  object-position: center top; /* if trimming is needed, trim the bottom, never the head */
   border-radius: var(--radius-sm);
   border: var(--border-card) solid var(--barro);
-}
-
-/* Placeholder until the real photo arrives: flat shapes on paper */
-.photo-placeholder {
-  position: relative;
-  overflow: hidden;
-  background: var(--papel);
-}
-
-.photo-placeholder > div {
-  position: absolute;
-}
-
-.ph-disc {            /* big pink circle */
-  width: 70%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--pitaya);
-  top: 14%;
-  left: -12%;
-}
-
-.ph-block {           /* soft green block, off-register like a screen print */
-  width: 48%;
-  height: 40%;
-  border-radius: var(--radius-sm);
-  background: var(--nopal-light);
-  bottom: -6%;
-  right: 10%;
-}
-
-.ph-dot {             /* tiny marigold spark */
-  width: 9%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--cempasuchil);
-  top: 12%;
-  right: 16%;
+  background: var(--papel);   /* shows for a moment while the photo loads */
 }
 
 /* "English & Spanish": plain small text under the photo */

@@ -7,3 +7,6 @@ firebase-debug.log
 
 # Mac Finder's hidden folder files
 .DS_Store
+
+# Katia's original photo (the site uses the copy katia.jpg)
+Headshot.jpeg

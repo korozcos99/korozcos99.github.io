@@ -68,7 +68,7 @@ Rules:
 
 ## Files on the site now
 
-- `index.html` — header + hero + About (built Dec 17, 2026; photo is a flat-shape placeholder until Katia sends one) + small menu script.
+- `index.html` — header + hero + About (built Dec 17, 2026; photo is katia.jpg, a copy of her original Headshot.jpeg which stays out of Git) + small menu script.
 - `style.css` — all brand tokens as CSS variables at the top (colors, spacing, shadows), header, hero, color shapes, papel picado edge, section titles, tags, About, phone layout.
 - `firebase.json`, `.firebaserc`, `.github/workflows/` — Firebase hosting and automatic deploys.
 - `README.md`.
