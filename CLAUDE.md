@@ -34,7 +34,7 @@ These claude.ai links open in Katia's browser; Claude Code can't read them. Ask 
 - This folder (`~/Code/portfolio`) is the Git checkout of the repo (remote `origin` = https://github.com/korozcos99/portfolio.git).
 - **Publishing = commit + `git push origin main`.** The GitHub Action `.github/workflows/firebase-hosting-merge.yml` deploys to Firebase in about 1 minute. Check with `gh run list --workflow firebase-hosting-merge.yml --limit 1`. Pull requests get a preview link via `firebase-hosting-pull-request.yml`.
 - `firebase.json` publishes the repo root (`.`) but hides `CLAUDE.md`, `README.md`, `brand/`, settings files, logs and every hidden folder (`.git`, `.github`). Verified on the live site. Any new private/working file at the root must be added to its `ignore` list or `.gitignore`.
-- **Firebase CLI account:** this Mac's default Firebase account is someone else's (Santiago's). Always add `--account` with Katia's Google account to firebase commands (see `firebase login:list`). Don't sign the other account out.
+- **Firebase CLI account:** Katia's Google account is the default on this Mac since Dec 17, 2026 (Santiago's account is also signed in, not the default; don't sign it out). Check with `firebase login:list` before firebase commands; if the default ever changes, add `--account` with Katia's account.
 - **GitHub:** `gh` is signed in as `korozcos99` with the `workflow` permission; git uses it for pushes. Katia chose to keep the "Firebase CLI" OAuth app authorized on GitHub so future projects connect faster.
 - **Browser cache:** Firebase lets browsers keep files for up to 1 hour. If Katia sees an old version, tell her to press Cmd+Shift+R.
 - Never put Katia's email or other personal details in files: the repo is public.
