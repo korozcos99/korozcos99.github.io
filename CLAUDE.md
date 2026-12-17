@@ -18,10 +18,10 @@ Katia — lawyer, entrepreneur (started Pozolazo) and product manager; Master of
 
 | What | Where |
 | --- | --- |
-| Live site | https://katia-18298.web.app |
+| Live site | **https://katia.web.app** (since Dec 17, 2026). The first address, https://katia-18298.web.app, forwards every page there (301 redirect). |
 | Code (GitHub repo, public) | https://github.com/korozcos99/portfolio (branch `main`; renamed from `korozcos99.github.io` on Dec 17, 2026) |
 | Old live site | https://korozcos99.github.io — GitHub Pages turned off Dec 17, 2026 (a repo named `<user>.github.io` can't turn Pages off, hence the rename) |
-| Hosting | Firebase project **"katia"**, project ID `katia-18298` |
+| Hosting | Firebase project **"katia"**, project ID `katia-18298`, with two Hosting sites: `katia` (the real site) and `katia-18298` (redirect only). Both are set in `firebase.json`. |
 | Brand guidelines (Claude artifact copy) | https://claude.ai/artifact/SqCjVRW9DozsUeU55patfr — **out of date**: still says Corben Regular titles and the pink dot. `brand/` in this folder is the source of truth. |
 | Feedback doc (Katia writes changes, then says "my feedback is ready") | https://claude.ai/artifact/XEFhgnaR5RK57HLPzQJMmf |
 | About section copy doc | https://claude.ai/artifact/7jL4jTLF8xiNYbpiFaGjSF |
@@ -33,7 +33,7 @@ These claude.ai links open in Katia's browser; Claude Code can't read them. Ask 
 
 - This folder (`~/Code/portfolio`) is the Git checkout of the repo (remote `origin` = https://github.com/korozcos99/portfolio.git).
 - **Publishing = commit + `git push origin main`.** The GitHub Action `.github/workflows/firebase-hosting-merge.yml` deploys to Firebase in about 1 minute. Check with `gh run list --workflow firebase-hosting-merge.yml --limit 1`. Pull requests get a preview link via `firebase-hosting-pull-request.yml`.
-- `firebase.json` publishes the repo root (`.`) but hides `CLAUDE.md`, `README.md`, `brand/`, settings files, logs and every hidden folder (`.git`, `.github`). Verified on the live site. Any new private/working file at the root must be added to its `ignore` list or `.gitignore`.
+- `firebase.json` has two entries: site `katia` publishes the repo root (`.`), and site `katia-18298` only redirects to katia.web.app. The `katia` entry hides `CLAUDE.md`, `README.md`, `brand/`, settings files, logs and every hidden folder (`.git`, `.github`). Verified on the live site. Any new private/working file at the root must be added to its `ignore` list or `.gitignore`.
 - **Firebase CLI account:** Katia's Google account is the default on this Mac since Dec 17, 2026 (Santiago's account is also signed in, not the default; don't sign it out). Check with `firebase login:list` before firebase commands; if the default ever changes, add `--account` with Katia's account.
 - **GitHub:** `gh` is signed in as `korozcos99` with the `workflow` permission; git uses it for pushes. Katia chose to keep the "Firebase CLI" OAuth app authorized on GitHub so future projects connect faster.
 - **Browser cache:** Firebase lets browsers keep files for up to 1 hour. If Katia sees an old version, tell her to press Cmd+Shift+R.
