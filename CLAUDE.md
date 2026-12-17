@@ -11,10 +11,7 @@ Katia — lawyer, entrepreneur (started Pozolazo) and product manager; Master of
 - ✅ Repo is in this folder, hosting moved to Firebase, automatic deploys work, GitHub Pages is off.
 - ✅ About section built and live, with Katia's photo.
 - ✅ Feedback applied: wordmark and all titles in Corben Bold, no pink dot after KATIA, "English & Spanish" as plain text under the photo.
-- ⏳ **Waiting on Katia** (ask at the start of the next session):
-  1. Closing paragraph of About uses words the guidelines avoid ("relentlessly", "upskill", "holistic", "leveraged"). Suggested rewrite, not yet approved: *"I keep learning the newest tools so I can do one thing well: deliver real solutions to the people who need them. I used my Master's program and new AI skills to build Grace Space, a platform that helps H-1B visa holders navigate their careers."*
-  2. "$5M+ ARR": ARR is a software term; maybe "in annual revenue" for a soup brand. Her call.
-  3. A bigger version of her headshot (current one is 640px wide; looks slightly soft on sharp screens). Optional.
+- ✅ **Decided by Katia (Dec 17, 2026):** keep her About closing paragraph exactly as written (even with "relentlessly", "upskill", "holistic", "leveraged"), keep "$5M+ ARR", and keep the current headshot (no bigger version). Don't raise these again.
 - 🔜 **Next: Projects section** (see "What's next" at the bottom).
 
 ## Where everything lives
@@ -60,6 +57,7 @@ Rules:
 
 - Katia reviews the live site and writes changes in the feedback doc (or in chat). When she says it's ready, apply ALL changes in one go, publish, and tell her what changed.
 - She worries about the site looking "AI-made": avoid default fonts, gradients, emoji, generic card grids, buzzwords (passionate, leverage, seamless…), and Santiago's words (e.g. "whole-brain").
+- Her own copy wins: when her wording goes against the voice guidelines, point it out once with a suggestion, then keep her version if she says so.
 - She does **not** like "playful" text treatments (tilted text, stickers, badges). Keep text plain and straight.
 - Ask before anything hard to undo (deleting files, renaming things, changing settings).
 - Check each change in the Browser pane at desktop (1280px) and phone width before publishing, then check the live site after the deploy.
@@ -114,7 +112,7 @@ My dual background in law and entrepreneurship defined my ability to discover an
     - I created a countertop-cleaning device that families can use easily and safely in collaboration with Bissell.
     - I led user research and design for a voice AI startup in collaboration with ElevenLabs.
 
-**Closing** (see "Waiting on Katia" above for the suggested rewrite):
+**Closing** (Katia's final choice, keep as is):
 I relentlessly adopt the latest tools and technology to upskill myself and take holistic steps toward my purpose: delivering real solutions to people who need them. I leveraged my Master's program and applied AI skills to build Grace Space: a platform that helps H-1B visa holders navigate their careers.
 
 **Numbers row:**
@@ -129,8 +127,7 @@ If the About doc changes later, Katia will paste the new copy.
 
 ## What's next
 
-1. Start by asking Katia about the three "Waiting on Katia" items above.
-2. **Projects** (cacao ground, papel picado edge from About): Grace Space (gracespace.web.app), Pozolazo, Northwestern capstone with Bissell. Each as a story card (see guidelines: cards on cacao = `cacao-card` + 1.5px `cacao-line`, stamp shadow on hover). Ask Katia for the copy for each project first.
-3. Then Experience + Education, Skills, Contact, footer, Real life page, resume.pdf.
+1. **Projects** (cacao ground, papel picado edge from About): Grace Space (gracespace.web.app), Pozolazo, Northwestern capstone with Bissell. Each as a story card (see guidelines: cards on cacao = `cacao-card` + 1.5px `cacao-line`, stamp shadow on hover). Ask Katia for the copy for each project first.
+2. Then Experience + Education, Skills, Contact, footer, Real life page, resume.pdf.
 
 Still unknown (ask when needed): dates of past roles, names of law organizations, Katia's last name for the footer, email and LinkedIn URL, the resume PDF.
