@@ -84,14 +84,14 @@ Each change of ground gets the papel picado scalloped edge.
 
 Three families, all free on Google Fonts:
 
-- **Corben Regular** (`display`, weight 400): a rounded, soft serif with a 1970s hand-painted sign feel, like old Mexican shop signs. Warm and friendly without shouting. Used for headlines only, always in sentence case. It has no italic. Corben Bold (700) exists but is reserved for one thing only: the "KATIA" wordmark in the header.
+- **Corben Regular** (`display`, weight 400): a rounded, soft serif with a 1970s hand-painted sign feel, like old Mexican shop signs. Warm and friendly without shouting. Used for headlines and the "KATIA" wordmark in the header, always Regular (Corben Bold is not used; the wordmark has no colored dot — decided Dec 17, 2026). Headlines are always in sentence case. It has no italic.
 - **Figtree** (`body`): a friendly, rounded sans-serif for everything you read. Regular for text, semibold for emphasis.
 - **DM Mono** (`label`): small uppercase labels, eyebrows above section titles, dates and button text. Letter spacing +0.12em. It adds a "product notebook" touch against the warm display type.
 
 Fonts tried and set aside: Caprasimo (too bubbly), Gloock (too formal, too common), Calistoga (too bold; one weight only). Backups if Corben ever stops feeling right: Besley semibold (closest to Calistoga, many weights), Young Serif, Petrona semibold, Chonburi, or Gambarino, Zodiak and Erode from Fontshare.
 
 Google Fonts link:
-`https://fonts.googleapis.com/css2?family=Corben:wght@400;700&family=DM+Mono:wght@400;500&family=Figtree:wght@400;600&display=swap`
+`https://fonts.googleapis.com/css2?family=Corben&family=DM+Mono:wght@400;500&family=Figtree:wght@400;600&display=swap`
 
 | Style | Font | Size / line height |
 | --- | --- | --- |
@@ -103,6 +103,8 @@ Google Fonts link:
 | `small` | Figtree | 14px / 1.5 |
 | `eyebrow` | DM Mono, uppercase | 13px, +0.12em |
 | `button` | DM Mono 500, uppercase | 14px, +0.08em |
+
+**Plain text, no tricks on small text:** captions, notes and labels are plain, straight text. No tilted text, stickers or badge-style text (Katia's decision, Dec 17, 2026).
 
 **Headline trick:** color one or two key words in `ladrillo` or `pitaya` ("Product *people* first."), or place a small hand-drawn underline in `cempasuchil` under one word. One trick per headline, never both.
 

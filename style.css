@@ -145,17 +145,13 @@ a {
   height: 72px;
 }
 
-/* The KATIA name, our "logo" */
+/* The KATIA name, our "logo": same Corben Regular as the headlines */
 .wordmark {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 400;
   font-size: 24px;
   text-decoration: none;
   letter-spacing: 0.02em;
-}
-
-.wordmark span {
-  color: var(--pitaya-bright); /* the pink dot */
 }
 
 .nav {
@@ -389,7 +385,7 @@ a {
 /* --- The photo --- */
 .about-photo {
   /* "sticky": on computers the photo stays in view while you read the
-     story next to it (it also lets the sticker sit on its corner) */
+     story next to it */
   position: sticky;
   top: 112px; /* just below the 72px header, plus breathing room */
   max-width: 400px;
@@ -443,14 +439,12 @@ a {
   right: 16%;
 }
 
-/* "English & Spanish" stuck on the photo's bottom-left corner,
-   slightly tilted like a real sticker */
-.tag-sticker {
-  position: absolute;
-  bottom: -14px;
-  left: var(--space-4);
-  border: var(--border-card) solid var(--barro);
-  transform: rotate(-3deg);
+/* "English & Spanish": plain small text under the photo */
+.photo-caption {
+  margin-top: var(--space-3);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--barro-soft);
 }
 
 /* --- The story --- */

@@ -61,7 +61,7 @@ Rules:
 - **Grounds:** cacao #261A15 (dark) for Hero, Projects, Contact, footer; masa #F6EEDF (cream) for About, Experience; masa-deep #EEDFC6 for Skills. A papel picado scalloped edge marks each change of ground.
 - **Accents on cacao:** pitaya-bright #E8558F (star), ladrillo-bright #E0704E (primary buttons, cacao text), nopal-bright #9CC27E, cempasúchil #E9A23B (spark only). Text crema #F3E6D3 / crema-soft #CDBBA7.
 - **Accents on masa:** ladrillo #B4462B (main), nopal #3D6B35, pitaya #D63A7A (big only), text barro #2E1B12 / barro-soft #6E5547.
-- **Fonts:** Corben Regular 400 for headlines (Corben Bold only for the "KATIA." wordmark), Figtree for text, DM Mono uppercase for labels and buttons. Rejected: Caprasimo, Gloock, Calistoga, Fraunces.
+- **Fonts:** Corben Regular 400 for headlines and the "KATIA" wordmark (no bold, no pink dot — Dec 17, 2026); no tilted/sticker text, captions are plain text, Figtree for text, DM Mono uppercase for labels and buttons. Rejected: Caprasimo, Gloock, Calistoga, Fraunces.
 - **Saved alternative palette:** Nopal night #1E3A2C + terracota #E88A5E.
 - **No drawings for launch:** flat color shapes (discs, pills, blocks). Illustrations may come later.
 - **Stamp effect:** buttons and cards lift 2px up-left on hover with a solid offset shadow, never blurry shadows.
