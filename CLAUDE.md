@@ -10,9 +10,9 @@ Katia — lawyer, entrepreneur (started Pozolazo) and product manager; Master of
 
 | What | Where |
 | --- | --- |
-| Code (GitHub repo, public) | https://github.com/korozcos99/korozcos99.github.io (branch `main`) |
-| Old live site (GitHub Pages, to be turned off once Firebase works) | https://korozcos99.github.io |
-| New hosting | Firebase project named **"katia"** (project ID may have extra characters, e.g. `katia-xxxxx`; check with `firebase projects:list`) |
+| Code (GitHub repo, public) | https://github.com/korozcos99/portfolio (branch `main`; renamed from `korozcos99.github.io` on Dec 17, 2026) |
+| Old live site | https://korozcos99.github.io — GitHub Pages turned off Dec 17, 2026 (a repo named `<user>.github.io` can't turn Pages off, hence the rename) |
+| New hosting (live since Dec 16, 2026) | Firebase project **"katia"**, project ID `katia-18298`, site https://katia-18298.web.app. Every push to `main` deploys via `.github/workflows/firebase-hosting-merge.yml`. This Mac's Firebase CLI default account is not Katia's: always add `--account` with Katia's Google account (see `firebase login:list`) to firebase commands for this site. |
 | Brand guidelines (colors, fonts, voice, alternatives) | https://claude.ai/artifact/SqCjVRW9DozsUeU55patfr |
 | Feedback doc (Katia writes changes, then says "my feedback is ready") | https://claude.ai/artifact/XEFhgnaR5RK57HLPzQJMmf |
 | About section copy doc | https://claude.ai/artifact/7jL4jTLF8xiNYbpiFaGjSF |
@@ -24,7 +24,7 @@ These claude.ai links open in Katia's browser; Claude Code can't read them. Ask 
 
 This folder (`~/Code/portfolio`) holds this CLAUDE.md and the `brand/` folder for now. Step 1 of the next session: bring the GitHub repo into this folder (for example `git init`, add the remote `https://github.com/korozcos99/korozcos99.github.io.git`, pull `main`), then add this CLAUDE.md and the `brand/` folder to the repo so they travel with the code (Firebase must not publish them: list `CLAUDE.md` and `brand/**` in the `ignore` setting of `firebase.json`).
 
-## Next task: move hosting to Firebase (code stays on GitHub)
+## Done: hosting moved to Firebase (code stays on GitHub)
 
 Goal: every push to `main` on GitHub deploys the site to Firebase Hosting automatically (official "Deploy to Firebase Hosting" GitHub Action, FirebaseExtended/action-hosting-deploy).
 
@@ -34,7 +34,7 @@ Goal: every push to `main` on GitHub deploys the site to Firebase Hosting automa
 4. `firebase init hosting` → use existing project "katia"; public directory = `.` (the site's files are at the repo root: `index.html`, `style.css`) or move them into a `public/` folder — explain the choice to Katia; NOT a single-page app; don't overwrite `index.html`.
 5. `firebase init hosting:github` → connects the repo; **Katia approves GitHub in the browser.** It creates the service-account secret in GitHub and the workflow files in `.github/workflows/`. Never copy keys or secrets by hand.
 6. Commit and push. Watch the Action run in the GitHub "Actions" tab, then open the `*.web.app` address and check the site.
-7. Once Firebase works: turn off GitHub Pages in the repo settings (Katia can click it, or explain where). Consider renaming the repo later (e.g. `portfolio`) — ask first.
+7. ✅ Done Dec 17, 2026: repo renamed to `portfolio`, GitHub Pages turned off. Still to do: Katia revokes the "Firebase CLI" OAuth app in GitHub (Settings → Applications → Authorized OAuth Apps).
 
 ## Brand guidelines — follow them every time
 
