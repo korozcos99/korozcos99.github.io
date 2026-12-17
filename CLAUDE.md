@@ -22,7 +22,7 @@ These claude.ai links open in Katia's browser; Claude Code can't read them. Ask 
 
 ## This folder
 
-This folder (`~/Code/portfolio`) holds this CLAUDE.md and the `brand/` folder for now. Step 1 of the next session: bring the GitHub repo into this folder (for example `git init`, add the remote `https://github.com/korozcos99/korozcos99.github.io.git`, pull `main`), then add this CLAUDE.md and the `brand/` folder to the repo so they travel with the code (Firebase must not publish them: list `CLAUDE.md` and `brand/**` in the `ignore` setting of `firebase.json`).
+This folder (`~/Code/portfolio`) is the Git checkout of the GitHub repo (remote `origin` = https://github.com/korozcos99/portfolio.git). CLAUDE.md and `brand/` are in the repo but hidden from the live site by the `ignore` list in `firebase.json`.
 
 ## Done: hosting moved to Firebase (code stays on GitHub)
 
@@ -34,7 +34,7 @@ Goal: every push to `main` on GitHub deploys the site to Firebase Hosting automa
 4. `firebase init hosting` → use existing project "katia"; public directory = `.` (the site's files are at the repo root: `index.html`, `style.css`) or move them into a `public/` folder — explain the choice to Katia; NOT a single-page app; don't overwrite `index.html`.
 5. `firebase init hosting:github` → connects the repo; **Katia approves GitHub in the browser.** It creates the service-account secret in GitHub and the workflow files in `.github/workflows/`. Never copy keys or secrets by hand.
 6. Commit and push. Watch the Action run in the GitHub "Actions" tab, then open the `*.web.app` address and check the site.
-7. ✅ Done Dec 17, 2026: repo renamed to `portfolio`, GitHub Pages turned off. Still to do: Katia revokes the "Firebase CLI" OAuth app in GitHub (Settings → Applications → Authorized OAuth Apps).
+7. ✅ Done Dec 17, 2026: repo renamed to `portfolio`, GitHub Pages turned off. Katia chose to keep the "Firebase CLI" OAuth app authorized in GitHub (Dec 17, 2026) so new projects connect faster.
 
 ## Brand guidelines — follow them every time
 
@@ -68,10 +68,11 @@ Rules:
 
 ## Files on the site now
 
-- `index.html` — header + hero + an empty About placeholder + small menu script.
-- `style.css` — all colors as CSS variables at the top, header, hero, color shapes, papel picado edge, phone layout.
+- `index.html` — header + hero + About (built Dec 17, 2026; photo is a flat-shape placeholder until Katia sends one) + small menu script.
+- `style.css` — all brand tokens as CSS variables at the top (colors, spacing, shadows), header, hero, color shapes, papel picado edge, section titles, tags, About, phone layout.
+- `firebase.json`, `.firebaserc`, `.github/workflows/` — Firebase hosting and automatic deploys.
 - `README.md`.
-- Not yet there: `resume.pdf`, `real-life.html` (menu links point to them), and the About, Projects, Experience, Skills and Contact sections.
+- Not yet there: `resume.pdf`, `real-life.html` (menu links point to them), and the Projects, Experience, Skills and Contact sections.
 
 ## Current hero copy
 

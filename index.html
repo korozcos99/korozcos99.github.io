@@ -70,10 +70,84 @@
     <!-- Papel picado edge between the dark hero and the light About section -->
     <div class="scallop" aria-hidden="true"></div>
 
-    <!-- ===== ABOUT: coming next ===== -->
-    <section id="about" style="padding: 120px 0;">
+    <!-- ===== ABOUT: who Katia is (cream "masa" background) ===== -->
+    <section class="about" id="about">
       <div class="container">
-        <p class="eyebrow" style="color: var(--nopal);">About me</p>
+
+        <!-- Section title: small label + big headline -->
+        <header class="section-head">
+          <p class="eyebrow">Lawyer · Entrepreneur</p>
+          <h2 class="section-title">Product manager.</h2>
+        </header>
+
+        <!-- Two columns on computers: photo on the left (narrower),
+             story on the right (wider). On phones they stack. -->
+        <div class="about-grid">
+
+          <!-- Photo. For now it's a placeholder made of flat color shapes.
+               When Katia sends her photo: save it as katia.jpg next to
+               index.html and replace the <div class="photo-placeholder">
+               with:  <img src="katia.jpg" alt="Portrait of Katia">  -->
+          <figure class="about-photo">
+            <div class="photo-placeholder" aria-hidden="true">
+              <div class="ph-disc"></div>
+              <div class="ph-block"></div>
+              <div class="ph-dot"></div>
+            </div>
+            <!-- The language note, like a sticker on the photo -->
+            <figcaption class="tag tag-sticker">English &amp; Spanish</figcaption>
+          </figure>
+
+          <!-- The story -->
+          <div class="about-story">
+            <p class="lead">My dual background in law and entrepreneurship defined my ability to discover and define the true nature of problems and overcome any obstacles to deliver the solution.</p>
+
+            <ul class="highlights">
+              <li>
+                <strong>Law.</strong>
+                I worked in international human rights and humanitarian law, and also in international commerce and arbitration. Law taught me to read the fine print, weigh competing interests, and keep the people most affected in view.
+              </li>
+              <li>
+                <strong>Entrepreneur.</strong>
+                I was the first to import freeze-dried soup with real meat into the U.S., setting a precedent with U.S. Customs. Today, Pozolazo is a growing Mexican brand that has over 15 products in major U.S. retailers.
+              </li>
+              <li>
+                <strong>Product manager.</strong>
+                I also led product innovation at Pozolazo, focused on clean, ingredient-transparent nutrition. I tested several product concepts before launching our flagship product: Pozolazo outdoor pouches.
+              </li>
+              <li>
+                <strong>Master of Product Design &amp; Development Management (Northwestern University)</strong>
+                <ul>
+                  <li>I created a countertop-cleaning device that families can use easily and safely in collaboration with Bissell.</li>
+                  <li>I led user research and design for a voice AI startup in collaboration with ElevenLabs.</li>
+                </ul>
+              </li>
+            </ul>
+
+            <p>I relentlessly adopt the latest tools and technology to upskill myself and take holistic steps toward my purpose: delivering real solutions to people who need them. I leveraged my Master's program and applied AI skills to build Grace Space: a platform that helps H-1B visa holders navigate their careers.</p>
+          </div>
+        </div>
+
+        <!-- Numbers row: four facts, each with a big figure and a short label -->
+        <ul class="numbers">
+          <li>
+            <span class="number">Customs precedent</span>
+            <span class="number-label">Set a new U.S. import precedent for freeze-dried soup with real meat</span>
+          </li>
+          <li>
+            <span class="number">1st to market</span>
+            <span class="number-label">freeze-dried traditional Mexican soup</span>
+          </li>
+          <li>
+            <span class="number">15+</span>
+            <span class="number-label">products launched</span>
+          </li>
+          <li>
+            <span class="number">$5M+</span>
+            <span class="number-label">ARR</span>
+          </li>
+        </ul>
+
       </div>
     </section>
 

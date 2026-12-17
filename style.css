@@ -29,7 +29,10 @@
   --ladrillo: #B4462B;
   --ladrillo-dark: #8E3420;
   --nopal: #3D6B35;
-  --pitaya: #D63A7A;
+  --nopal-light: #B9CFA0;   /* soft green fill for tags (barro text on it) */
+  --pitaya: #D63A7A;        /* big shapes only on masa, never small text */
+  --pitaya-light: #F4C6D6;  /* soft pink fill for decorative blocks */
+  --hairline: #D9C7A9;      /* thin dividers on cream grounds */
 
   /* Shared */
   --cempasuchil: #E9A23B;
@@ -43,6 +46,21 @@
   --max-width: 1120px;
   --radius-sm: 6px;
   --radius-pill: 999px;
+  --border-card: 1.5px;
+
+  /* Spacing scale (from brand/tokens.json) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 40px;
+  --space-6: 64px;   /* between a section title and its content */
+  --space-7: 96px;   /* section top/bottom on phones */
+  --space-8: 144px;  /* section top/bottom on computers */
+
+  /* The "stamp" shadow: solid and offset, never blurry */
+  --shadow-stamp: 4px 4px 0 var(--barro);
+  --shadow-stamp-crema: 4px 4px 0 var(--crema);
 }
 
 
@@ -318,7 +336,213 @@ a {
 }
 
 
-/* ---------- 7. PHONES AND SMALL SCREENS ----------
+/* ---------- 7. SECTION TITLES (shared by About, Projects, etc.) ----------
+   Every section starts with a small label (eyebrow) and a big title,
+   then 64px of space before the content. */
+.section-head {
+  margin-bottom: var(--space-6);
+}
+
+.section-head .eyebrow {
+  margin-bottom: var(--space-3);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 1.1;
+}
+
+/* Tags: small pills. On cream: soft green fill, dark clay text. */
+.tag {
+  display: inline-block;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--nopal-light);
+  color: var(--barro);
+}
+
+
+/* ---------- 8. ABOUT (cream "masa" section) ---------- */
+.about {
+  background: var(--masa);
+  color: var(--barro);
+  padding: var(--space-8) 0;
+}
+
+.about .eyebrow {
+  color: var(--nopal);
+}
+
+/* Two columns: 5 parts photo, 7 parts story (a bit uneven on purpose,
+   it feels more human than two equal halves) */
+.about-grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+/* --- The photo --- */
+.about-photo {
+  /* "sticky": on computers the photo stays in view while you read the
+     story next to it (it also lets the sticker sit on its corner) */
+  position: sticky;
+  top: 112px; /* just below the 72px header, plus breathing room */
+  max-width: 400px;
+}
+
+.about-photo img,
+.photo-placeholder {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5; /* a portrait shape: 4 wide, 5 tall */
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: var(--border-card) solid var(--barro);
+}
+
+/* Placeholder until the real photo arrives: flat shapes on paper */
+.photo-placeholder {
+  position: relative;
+  overflow: hidden;
+  background: var(--papel);
+}
+
+.photo-placeholder > div {
+  position: absolute;
+}
+
+.ph-disc {            /* big pink circle */
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--pitaya);
+  top: 14%;
+  left: -12%;
+}
+
+.ph-block {           /* soft green block, off-register like a screen print */
+  width: 48%;
+  height: 40%;
+  border-radius: var(--radius-sm);
+  background: var(--nopal-light);
+  bottom: -6%;
+  right: 10%;
+}
+
+.ph-dot {             /* tiny marigold spark */
+  width: 9%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--cempasuchil);
+  top: 12%;
+  right: 16%;
+}
+
+/* "English & Spanish" stuck on the photo's bottom-left corner,
+   slightly tilted like a real sticker */
+.tag-sticker {
+  position: absolute;
+  bottom: -14px;
+  left: var(--space-4);
+  border: var(--border-card) solid var(--barro);
+  transform: rotate(-3deg);
+}
+
+/* --- The story --- */
+.about-story .lead {
+  font-size: 21px;
+  line-height: 1.55;
+  margin-bottom: var(--space-5);
+}
+
+.highlights {
+  list-style: none;
+  margin-bottom: var(--space-5);
+}
+
+/* Each highlight sits between thin lines, like notebook entries */
+.highlights > li {
+  padding: var(--space-4) 0;
+  border-top: var(--border-card) solid var(--hairline);
+  color: var(--barro-soft);
+}
+
+.highlights > li:last-child {
+  border-bottom: var(--border-card) solid var(--hairline);
+}
+
+.highlights strong {
+  font-weight: 600;
+  color: var(--barro);
+}
+
+/* The Master's title gets its own line, with its two projects below */
+.highlights li:last-child > strong {
+  display: block;
+  margin-bottom: var(--space-2);
+}
+
+.highlights ul {
+  list-style: none;
+}
+
+/* Small brick-red dash in front of each Master's project */
+.highlights ul li {
+  position: relative;
+  padding-left: var(--space-4);
+}
+
+.highlights ul li + li {
+  margin-top: var(--space-2);
+}
+
+.highlights ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.8em;
+  width: 12px;
+  height: 2px;
+  background: var(--ladrillo);
+}
+
+/* --- Numbers row --- */
+.numbers {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+.numbers li {
+  padding-top: var(--space-3);
+  border-top: var(--border-card) solid var(--barro);
+}
+
+.number {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.25;
+  color: var(--ladrillo);
+  margin-bottom: var(--space-2);
+}
+
+.number-label {
+  display: block;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--barro-soft);
+}
+
+
+/* ---------- 9. PHONES AND SMALL SCREENS ----------
    Everything inside this block only applies when the screen
    is 860px wide or less. */
 @media (max-width: 860px) {
@@ -365,10 +589,37 @@ a {
   .shape-pill  { width: 64px;  height: 150px; top: auto; bottom: -40px; left: 40px; right: auto; }
   .shape-dot   { width: 36px;  height: 36px;  top: auto; bottom: 110px; left: 130px; right: auto; }
   .shape-block { width: 130px; height: 110px; bottom: -30px; right: 24px; }
+
+  /* Section titles get smaller, sections get less padding */
+  .section-title {
+    font-size: 34px;
+  }
+
+  .about {
+    padding: var(--space-7) 0;
+  }
+
+  /* About: photo on top, story below */
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  .about-photo {
+    position: relative; /* no sticky on phones: the photo scrolls normally */
+    top: auto;
+    max-width: 320px;
+  }
+
+  /* Numbers: two per row instead of four */
+  .numbers {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: var(--space-5);
+  }
 }
 
 
-/* ---------- 8. RESPECT "REDUCE MOTION" ----------
+/* ---------- 10. RESPECT "REDUCE MOTION" ----------
    Some people turn off animations in their computer settings. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
