@@ -1,17 +1,34 @@
 {
-  "hosting": {
-    "public": ".",
-    "ignore": [
-      "firebase.json",
-      ".firebaserc",
-      "**/.*",
-      "**/.*/**",
-      "**/node_modules/**",
-      "**/*.log",
-      "CLAUDE.md",
-      "README.md",
-      "brand/**"
-    ],
-    "cleanUrls": true
-  }
+  "hosting": [
+    {
+      "site": "katia",
+      "public": ".",
+      "ignore": [
+        "firebase.json",
+        ".firebaserc",
+        "**/.*",
+        "**/.*/**",
+        "**/node_modules/**",
+        "**/*.log",
+        "CLAUDE.md",
+        "README.md",
+        "brand/**"
+      ],
+      "cleanUrls": true
+    },
+    {
+      "site": "katia-18298",
+      "public": ".",
+      "ignore": [
+        "**/*"
+      ],
+      "redirects": [
+        {
+          "regex": "^/(.*)$",
+          "destination": "https://katia.web.app/:1",
+          "type": 301
+        }
+      ]
+    }
+  ]
 }
