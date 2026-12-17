@@ -101,8 +101,8 @@ Katia approved this copy Dec 16, 2026. On the site, the headline and "Customs pr
 - **Headline:** Product manager.
 - **Under the photo:** English & Spanish
 
-**Opening:**
-My dual background in law and entrepreneurship defined my ability to discover and define the true nature of problems and overcome any obstacles to deliver the solution.
+**Opening** (updated by Katia, Dec 17, 2026):
+My dual background in law and entrepreneurship taught me how to get to the root of a problem and push through obstacles to solve it.
 
 **Highlights:**
 - **Law.** I worked in international human rights and humanitarian law, and also in international commerce and arbitration. Law taught me to read the fine print, weigh competing interests, and keep the people most affected in view.
