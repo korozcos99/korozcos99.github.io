@@ -84,20 +84,20 @@ Each change of ground gets the papel picado scalloped edge.
 
 Three families, all free on Google Fonts:
 
-- **Corben Bold** (`display`, weight 700): a rounded, soft serif with a 1970s hand-painted sign feel, like old Mexican shop signs. Warm and friendly without shouting. Used for every title (hero, section titles, card titles, big figures) and the "KATIA" wordmark in the header, always Bold so they all match. Only Corben, never another display font. The wordmark has no colored dot. (Decided Dec 17, 2026; before that, titles were Corben Regular.) Headlines are always in sentence case. It has no italic.
+- **Corben Regular** (`display`, weight 400): a rounded, soft serif with a 1970s hand-painted sign feel, like old Mexican shop signs. Warm and friendly without shouting. Used for every title (hero, section titles, card titles, big figures) and the "KATIA" wordmark in the header, always Regular so they all match. Only Corben, never another display font, and no Corben Bold (Katia tried Bold on Dec 17, 2026 and preferred Regular). The wordmark has no colored dot. Headlines are always in sentence case. It has no italic.
 - **Figtree** (`body`): a friendly, rounded sans-serif for everything you read. Regular for text, semibold for emphasis.
 - **DM Mono** (`label`): small uppercase labels, eyebrows above section titles, dates and button text. Letter spacing +0.12em. It adds a "product notebook" touch against the warm display type.
 
 Fonts tried and set aside: Caprasimo (too bubbly), Gloock (too formal, too common), Calistoga (too bold; one weight only). Backups if Corben ever stops feeling right: Besley semibold (closest to Calistoga, many weights), Young Serif, Petrona semibold, Chonburi, or Gambarino, Zodiak and Erode from Fontshare.
 
 Google Fonts link:
-`https://fonts.googleapis.com/css2?family=Corben:wght@700&family=DM+Mono:wght@400;500&family=Figtree:wght@400;600&display=swap`
+`https://fonts.googleapis.com/css2?family=Corben&family=DM+Mono:wght@400;500&family=Figtree:wght@400;600&display=swap`
 
 | Style | Font | Size / line height |
 | --- | --- | --- |
-| `hero` | Corben Bold | 80px / 1.05 (48px on mobile) |
-| `section-title` | Corben Bold | 48px / 1.1 (34px on mobile) |
-| `card-title` | Corben Bold | 24px / 1.25 |
+| `hero` | Corben | 80px / 1.05 (48px on mobile) |
+| `section-title` | Corben | 48px / 1.1 (34px on mobile) |
+| `card-title` | Corben | 24px / 1.25 |
 | `lead` | Figtree | 21px / 1.55 |
 | `body` | Figtree | 17px / 1.65 |
 | `small` | Figtree | 14px / 1.5 |
