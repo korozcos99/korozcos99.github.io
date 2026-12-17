@@ -22,7 +22,7 @@ Katia — lawyer, entrepreneur (started Pozolazo) and product manager; Master of
 | Code (GitHub repo, public) | https://github.com/korozcos99/portfolio (branch `main`; renamed from `korozcos99.github.io` on Dec 17, 2026) |
 | Old live site | https://korozcos99.github.io — GitHub Pages turned off Dec 17, 2026 (a repo named `<user>.github.io` can't turn Pages off, hence the rename) |
 | Hosting | Firebase project **"katia"**, project ID `katia-18298`, with two Hosting sites: `katia` (the real site) and `katia-18298` (redirect only). Both are set in `firebase.json`. |
-| Brand guidelines (Claude artifact copy) | https://claude.ai/artifact/SqCjVRW9DozsUeU55patfr — **out of date**: still says Corben Regular titles and the pink dot. `brand/` in this folder is the source of truth. |
+| Brand guidelines (Claude artifact copy) | https://claude.ai/artifact/SqCjVRW9DozsUeU55patfr — **out of date**: still shows the pink dot after KATIA and says Corben Bold is for the wordmark, and lacks the "no tilted/sticker text" rule. `brand/` in this folder is the source of truth. |
 | Feedback doc (Katia writes changes, then says "my feedback is ready") | https://claude.ai/artifact/XEFhgnaR5RK57HLPzQJMmf |
 | About section copy doc | https://claude.ai/artifact/7jL4jTLF8xiNYbpiFaGjSF |
 | Reference site (structure only, NOT the look) | https://svivas.web.app/ (Santiago's portfolio) |
