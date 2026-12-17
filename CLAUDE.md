@@ -1,40 +1,46 @@
 # Katia's portfolio website — read this first
 
-Last updated: December 16, 2026 (handoff from Claude chat to Claude Code).
+Last updated: December 17, 2026 (end of the first Claude Code session).
 
 ## Who I'm working with
 
 Katia — lawyer, entrepreneur (started Pozolazo) and product manager; Master of Product Design & Development Management at Northwestern. She is **learning to code**: explain each step in plain English, keep comments in the code, and tell her before anything she has to do herself (sign-ins, approvals). She writes in English and Spanish; site copy is 100% English.
 
+## Where we are (Dec 17, 2026)
+
+- ✅ Repo is in this folder, hosting moved to Firebase, automatic deploys work, GitHub Pages is off.
+- ✅ About section built and live, with Katia's photo.
+- ✅ Feedback applied: wordmark and all titles in Corben Bold, no pink dot after KATIA, "English & Spanish" as plain text under the photo.
+- ⏳ **Waiting on Katia** (ask at the start of the next session):
+  1. Closing paragraph of About uses words the guidelines avoid ("relentlessly", "upskill", "holistic", "leveraged"). Suggested rewrite, not yet approved: *"I keep learning the newest tools so I can do one thing well: deliver real solutions to the people who need them. I used my Master's program and new AI skills to build Grace Space, a platform that helps H-1B visa holders navigate their careers."*
+  2. "$5M+ ARR": ARR is a software term; maybe "in annual revenue" for a soup brand. Her call.
+  3. A bigger version of her headshot (current one is 640px wide; looks slightly soft on sharp screens). Optional.
+- 🔜 **Next: Projects section** (see "What's next" at the bottom).
+
 ## Where everything lives
 
 | What | Where |
 | --- | --- |
+| Live site | https://katia-18298.web.app |
 | Code (GitHub repo, public) | https://github.com/korozcos99/portfolio (branch `main`; renamed from `korozcos99.github.io` on Dec 17, 2026) |
 | Old live site | https://korozcos99.github.io — GitHub Pages turned off Dec 17, 2026 (a repo named `<user>.github.io` can't turn Pages off, hence the rename) |
-| New hosting (live since Dec 16, 2026) | Firebase project **"katia"**, project ID `katia-18298`, site https://katia-18298.web.app. Every push to `main` deploys via `.github/workflows/firebase-hosting-merge.yml`. This Mac's Firebase CLI default account is not Katia's: always add `--account` with Katia's Google account (see `firebase login:list`) to firebase commands for this site. |
-| Brand guidelines (colors, fonts, voice, alternatives) | https://claude.ai/artifact/SqCjVRW9DozsUeU55patfr |
+| Hosting | Firebase project **"katia"**, project ID `katia-18298` |
+| Brand guidelines (Claude artifact copy) | https://claude.ai/artifact/SqCjVRW9DozsUeU55patfr — **out of date**: still says Corben Regular titles and the pink dot. `brand/` in this folder is the source of truth. |
 | Feedback doc (Katia writes changes, then says "my feedback is ready") | https://claude.ai/artifact/XEFhgnaR5RK57HLPzQJMmf |
 | About section copy doc | https://claude.ai/artifact/7jL4jTLF8xiNYbpiFaGjSF |
 | Reference site (structure only, NOT the look) | https://svivas.web.app/ (Santiago's portfolio) |
 
-These claude.ai links open in Katia's browser; Claude Code can't read them. Ask her to paste content when needed. The final About copy is copied below.
+These claude.ai links open in Katia's browser; Claude Code can't read them. Ask her to paste content when needed.
 
-## This folder
+## How publishing works (and gotchas)
 
-This folder (`~/Code/portfolio`) is the Git checkout of the GitHub repo (remote `origin` = https://github.com/korozcos99/portfolio.git). CLAUDE.md and `brand/` are in the repo but hidden from the live site by the `ignore` list in `firebase.json`.
-
-## Done: hosting moved to Firebase (code stays on GitHub)
-
-Goal: every push to `main` on GitHub deploys the site to Firebase Hosting automatically (official "Deploy to Firebase Hosting" GitHub Action, FirebaseExtended/action-hosting-deploy).
-
-1. Check Node.js: `node -v` (install if missing).
-2. Install the Firebase CLI: `npm install -g firebase-tools`. Then `firebase login` — **Katia signs in herself in the browser window.**
-3. Get the repo into this folder (see above).
-4. `firebase init hosting` → use existing project "katia"; public directory = `.` (the site's files are at the repo root: `index.html`, `style.css`) or move them into a `public/` folder — explain the choice to Katia; NOT a single-page app; don't overwrite `index.html`.
-5. `firebase init hosting:github` → connects the repo; **Katia approves GitHub in the browser.** It creates the service-account secret in GitHub and the workflow files in `.github/workflows/`. Never copy keys or secrets by hand.
-6. Commit and push. Watch the Action run in the GitHub "Actions" tab, then open the `*.web.app` address and check the site.
-7. ✅ Done Dec 17, 2026: repo renamed to `portfolio`, GitHub Pages turned off. Katia chose to keep the "Firebase CLI" OAuth app authorized in GitHub (Dec 17, 2026) so new projects connect faster.
+- This folder (`~/Code/portfolio`) is the Git checkout of the repo (remote `origin` = https://github.com/korozcos99/portfolio.git).
+- **Publishing = commit + `git push origin main`.** The GitHub Action `.github/workflows/firebase-hosting-merge.yml` deploys to Firebase in about 1 minute. Check with `gh run list --workflow firebase-hosting-merge.yml --limit 1`. Pull requests get a preview link via `firebase-hosting-pull-request.yml`.
+- `firebase.json` publishes the repo root (`.`) but hides `CLAUDE.md`, `README.md`, `brand/`, settings files, logs and every hidden folder (`.git`, `.github`). Verified on the live site. Any new private/working file at the root must be added to its `ignore` list or `.gitignore`.
+- **Firebase CLI account:** this Mac's default Firebase account is someone else's (Santiago's). Always add `--account` with Katia's Google account to firebase commands (see `firebase login:list`). Don't sign the other account out.
+- **GitHub:** `gh` is signed in as `korozcos99` with the `workflow` permission; git uses it for pushes. Katia chose to keep the "Firebase CLI" OAuth app authorized on GitHub so future projects connect faster.
+- **Browser cache:** Firebase lets browsers keep files for up to 1 hour. If Katia sees an old version, tell her to press Cmd+Shift+R.
+- Never put Katia's email or other personal details in files: the repo is public.
 
 ## Brand guidelines — follow them every time
 
@@ -45,49 +51,57 @@ The full brand guidelines are in the `brand/` folder:
 
 Rules:
 1. Read `brand/brand-guidelines.md` and `brand/tokens.json` before writing or changing any design, CSS or copy.
-2. Use only the exact values from `brand/tokens.json` (as CSS variables). Never invent a new color, font, size or shadow.
+2. Use only the exact values from `brand/tokens.json` (as CSS variables, already defined at the top of `style.css`). Never invent a new color, font, size or shadow.
 3. After every change, review it against the guidelines before telling Katia it's done: grounds per section, text colors allowed on each ground, contrast, fonts and sizes, buttons, the stamp shadow, spacing, voice and the words to avoid. List anything that doesn't match and fix it.
 4. If something Katia asks for goes against the guidelines, say so plainly and ask before doing it.
-5. If a design decision changes, update the guidelines file here too, so it stays the single source of truth. (The original also lives in Claude as an artifact: https://claude.ai/artifact/SqCjVRW9DozsUeU55patfr — tell Katia when the two differ.)
+5. If a design decision changes, update `brand/` and this file too, so they stay the single source of truth, and tell Katia the claude.ai artifact copy now differs.
 
 ## How we work
 
-- Katia reviews the live site and writes changes in the feedback doc. When she says it's ready, apply ALL changes in one go, publish, and tell her what changed.
+- Katia reviews the live site and writes changes in the feedback doc (or in chat). When she says it's ready, apply ALL changes in one go, publish, and tell her what changed.
 - She worries about the site looking "AI-made": avoid default fonts, gradients, emoji, generic card grids, buzzwords (passionate, leverage, seamless…), and Santiago's words (e.g. "whole-brain").
-- Ask before anything hard to undo (deleting files, renaming the repo, turning off Pages).
+- She does **not** like "playful" text treatments (tilted text, stickers, badges). Keep text plain and straight.
+- Ask before anything hard to undo (deleting files, renaming things, changing settings).
+- Check each change in the Browser pane at desktop (1280px) and phone width before publishing, then check the live site after the deploy.
 
 ## Design decisions — quick summary (full details in brand/)
 
-- **Grounds:** cacao #261A15 (dark) for Hero, Projects, Contact, footer; masa #F6EEDF (cream) for About, Experience; masa-deep #EEDFC6 for Skills. A papel picado scalloped edge marks each change of ground.
+- **Grounds:** cacao #261A15 (dark) for Hero, Projects, Contact, footer; masa #F6EEDF (cream) for About, Experience; masa-deep #EEDFC6 for Skills. A papel picado scalloped edge (`.scallop`) marks each change of ground.
 - **Accents on cacao:** pitaya-bright #E8558F (star), ladrillo-bright #E0704E (primary buttons, cacao text), nopal-bright #9CC27E, cempasúchil #E9A23B (spark only). Text crema #F3E6D3 / crema-soft #CDBBA7.
 - **Accents on masa:** ladrillo #B4462B (main), nopal #3D6B35, pitaya #D63A7A (big only), text barro #2E1B12 / barro-soft #6E5547.
-- **Fonts:** Corben Bold 700 for every title and the "KATIA" wordmark (only Corben; no pink dot — Dec 17, 2026); no tilted/sticker text, captions are plain text, Figtree for text, DM Mono uppercase for labels and buttons. Rejected: Caprasimo, Gloock, Calistoga, Fraunces.
+- **Fonts (changed Dec 17, 2026):** Corben **Bold 700** for every title, big figure and the "KATIA" wordmark — only Corben, set once as `--weight-display` in `style.css`. Wordmark is plain "KATIA", no pink dot. Figtree for text, DM Mono uppercase for labels and buttons. Headlines in sentence case. Rejected: Caprasimo, Gloock, Calistoga, Fraunces.
 - **Saved alternative palette:** Nopal night #1E3A2C + terracota #E88A5E.
 - **No drawings for launch:** flat color shapes (discs, pills, blocks). Illustrations may come later.
 - **Stamp effect:** buttons and cards lift 2px up-left on hover with a solid offset shadow, never blurry shadows.
+- **Section pattern:** eyebrow (DM Mono, nopal on masa) → section title → 64px → content. Shared classes: `.section-head`, `.section-title`, `.tag`.
 
-## Files on the site now
+## Files in the repo
 
-- `index.html` — header + hero + About (built Dec 17, 2026; photo is katia.jpg, a copy of her original Headshot.jpeg which stays out of Git) + small menu script.
-- `style.css` — all brand tokens as CSS variables at the top (colors, spacing, shadows), header, hero, color shapes, papel picado edge, section titles, tags, About, phone layout.
-- `firebase.json`, `.firebaserc`, `.github/workflows/` — Firebase hosting and automatic deploys.
-- `README.md`.
-- Not yet there: `resume.pdf`, `real-life.html` (menu links point to them), and the Projects, Experience, Skills and Contact sections.
+- `index.html` — header, hero, About, small menu script. Comments explain each part.
+- `style.css` — numbered sections: 1 brand tokens as CSS variables, 2 basics, 3 shared pieces (eyebrow, buttons), 4 header, 5 hero, 6 papel picado edge, 7 section titles + tags, 8 About, 9 phones (≤860px), 10 reduce motion.
+- `katia.jpg` — Katia's headshot (640×959), shown in a 4:5 frame from the top (`object-position: center top`). Her original `Headshot.jpeg` stays in the folder but is ignored by Git.
+- `firebase.json`, `.firebaserc`, `.github/workflows/` — hosting and automatic deploys.
+- `.gitignore`, `README.md`, `CLAUDE.md`, `brand/`.
+- Not yet there: `resume.pdf`, `real-life.html` (menu links already point to them), and the Projects, Experience, Skills and Contact sections + footer. The About section currently ends the page (no scallop after it yet — add one, masa → cacao, when Projects is built).
 
-## Current hero copy
+## Small known issues (fix when building Projects)
+
+- Two font sizes not in the brand system, from before Dec 17: menu links at 15px (`.nav a`) and the hero description at 18px on phones (`.hero-lead` in the phone section).
+
+## Current hero copy (live)
 
 - Label: "Lawyer · Entrepreneur · Product manager"
 - Title: "Product, with *people* first." ("people" in pink)
 - Description: "Bilingual, multicultural, and trained to see every problem from more than one side."
 - Buttons: "See my work", "Say hello"
 
-## Final About section copy (Katia approved, Dec 16, 2026)
+## About section copy (live)
 
-Layout follows Santiago's About: tagline + headline, photo with language note, opening, highlights, closing, numbers row. Cream (masa) ground. Needs a photo of Katia (use a placeholder until she sends one).
+Katia approved this copy Dec 16, 2026. On the site, the headline and "Customs precedent" are in sentence case (guideline rule); Katia saw this and didn't object.
 
-- **Tagline:** LAWYER · ENTREPRENEUR
-- **Headline:** Product Manager.
-- **Next to the photo:** English & Spanish
+- **Tagline:** Lawyer · Entrepreneur (shown uppercase by the label style)
+- **Headline:** Product manager.
+- **Under the photo:** English & Spanish
 
 **Opening:**
 My dual background in law and entrepreneurship defined my ability to discover and define the true nature of problems and overcome any obstacles to deliver the solution.
@@ -100,20 +114,23 @@ My dual background in law and entrepreneurship defined my ability to discover an
     - I created a countertop-cleaning device that families can use easily and safely in collaboration with Bissell.
     - I led user research and design for a voice AI startup in collaboration with ElevenLabs.
 
-**Closing:**
+**Closing** (see "Waiting on Katia" above for the suggested rewrite):
 I relentlessly adopt the latest tools and technology to upskill myself and take holistic steps toward my purpose: delivering real solutions to people who need them. I leveraged my Master's program and applied AI skills to build Grace Space: a platform that helps H-1B visa holders navigate their careers.
 
 **Numbers row:**
 | Number | Label |
 | --- | --- |
-| Customs Precedent | Set a new U.S. import precedent for freeze-dried soup with real meat |
+| Customs precedent | Set a new U.S. import precedent for freeze-dried soup with real meat |
 | 1st to market | freeze-dried traditional Mexican soup |
 | 15+ | products launched |
 | $5M+ | ARR |
 
 If the About doc changes later, Katia will paste the new copy.
 
-## After About
+## What's next
 
-Projects (Grace Space — gracespace.web.app; Pozolazo; Northwestern capstone with Bissell), Experience + Education, Skills, Contact, footer, Real life page, resume.pdf.
-Still unknown: dates of past roles, names of law organizations, Katia's last name for the footer, email and LinkedIn URL.
+1. Start by asking Katia about the three "Waiting on Katia" items above.
+2. **Projects** (cacao ground, papel picado edge from About): Grace Space (gracespace.web.app), Pozolazo, Northwestern capstone with Bissell. Each as a story card (see guidelines: cards on cacao = `cacao-card` + 1.5px `cacao-line`, stamp shadow on hover). Ask Katia for the copy for each project first.
+3. Then Experience + Education, Skills, Contact, footer, Real life page, resume.pdf.
+
+Still unknown (ask when needed): dates of past roles, names of law organizations, Katia's last name for the footer, email and LinkedIn URL, the resume PDF.
