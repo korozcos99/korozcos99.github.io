@@ -89,7 +89,7 @@ Rules:
 ## Current hero copy (live)
 
 - Label: "Lawyer · Entrepreneur · Product manager"
-- Title: "Product, with *people* first." ("people" in pink)
+- Title: "Turning complex systems into *human-first* products." ("human-first" in pink; changed by Katia Dec 17, 2026, was "Product, with people first.")
 - Description: "Bilingual, multicultural, and trained to see every problem from more than one side."
 - Buttons: "See my work", "Say hello"
 

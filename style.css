@@ -239,6 +239,7 @@ a {
 .hero h1 em {
   font-style: normal;
   color: var(--pitaya-bright);
+  white-space: nowrap; /* keeps "human-first" on one line, never split at the hyphen */
 }
 
 .hero-lead {
